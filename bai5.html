@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tìm số nhỏ nhất trong một chuỗi số</title>
+  </head>
+  <body>
+    <input type="number" id="inputNumber" placeholder="Enter number!" />
+    <button onclick="addedNumber()">Add</button>
+    <button onclick="displayArray()">Display</button>
+    <p id="result"></p>
+    <br /><br />
+    <p id="displayMin"></p>
+    <script>
+      const inputNumber = document.getElementById("inputNumber");
+      const resultElem = document.getElementById("result");
+      const displayElem = document.getElementById("displayMin");
+      const minElem = document.getElementById("displayMin");
+      var array = [0];
+      var x = 0;
+      function addedNumber() {
+        array[x] = document.getElementById("inputNumber").value;
+        console.log(array[x]);
+        x++;
+        document.getElementById("inputNumber").value = "";
+      }
+      function displayArray() {
+        var arrays = "<hr/>";
+        for (let i = 0; i < array.length; i++) {
+          arrays += array[i] + "&nbsp" + "&nbsp";
+        }
+        resultElem.innerHTML = arrays;
+
+        var min = (minElem.innerHTML = Math.min(...array.map(Number)));
+      }
+
+      inputNumber.addEventListener("keydown", function (event) {
+        if (event.key == "Enter") {
+          addedNumber();
+        }
+      });
+    </script>
+  </body>
+</html>

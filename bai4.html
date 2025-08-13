@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiểm tra các phần tử trong chuỗi</title>
+  </head>
+  <body>
+    <script>
+      function isAllDigit(str) {
+        if (typeof str !== "string")
+          // Kiểm tra dữ liệu người dùng nhập vào có phải string không
+          return false;
+
+        if (str.length === 0)
+          // phát hiện chuỗi dỗng
+          return false;
+
+        for (let i = 0; i < str.length; i++) {
+          if (str[i] < "0" || str[i] > "9") {
+            return false;
+          }
+        }
+        return true;
+      }
+      console.log(isAllDigit(prompt("Enter the information")));
+    </script>
+  </body>
+</html>

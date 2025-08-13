@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tính diện tích và chu vi hình tròn</title>
+  </head>
+  <body>
+    <select name="valueOption" id="selectValue">
+      <option value="#">--Select option--</option>
+      <option value="dienTich">Tính diện tích</option>
+      <option value="chuVi">Tính chu vi</option>
+    </select>
+    <input type="number" id="inputNumber" placeholder="Enter radius!" />
+    <p id="result"></p>
+    <script>
+      const inputRadius = document.getElementById("inputNumber");
+      const selectOptional = document.getElementById("selectValue");
+      const result = document.getElementById("result");
+      let opperation;
+      selectOptional.addEventListener("change", function () {
+        opperation = this.value;
+        console.log(opperation);
+      });
+
+      inputRadius.addEventListener("keyup", function () {
+        const radius = this.value;
+        console.log(radius);
+
+        if (opperation) {
+          if (opperation === "chuVi") {
+            result.innerHTML = (2 * 3.14 * radius).toFixed(2);
+          } else {
+            result.innerHTML = (3.14 * radius * radius).toFixed(2);
+          }
+        } else {
+          alert("Please select value and chose number!");
+        }
+      });
+    </script>
+  </body>
+</html>
